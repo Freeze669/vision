@@ -67,7 +67,7 @@
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
     import { getAuth, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
-    import { getDatabase, onValue, ref, set } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js';
+    import { getDatabase, onValue, ref, remove as removeDatabaseValue, set } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js';
 
     const firebaseConfig = {
       apiKey: 'AIzaSyD-ayB8sm65QJlI0PUkbqLleUcboiXbJlY',
@@ -122,7 +122,7 @@
       function readPendingOrders() {
         try {
           const parsed = JSON.parse(localStorage.getItem(PENDING_KEY) || '{}');
-          if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed) || Object.entries(parsed).some(([id, order]) => id !== order.id || !isValidOrder(order))) throw new Error('La file des synchronisations locales est invalide.');
+          if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed) || Object.entries(parsed).some(([id, order]) => id !== order.id || !(order.deleted === true || isValidOrder(order)))) throw new Error('La file des synchronisations locales est invalide.');
           pendingReadError = false;
           return parsed;
         } catch (error) {
@@ -151,11 +151,19 @@
           return [];
         }
       }
+      function mergeOrdersWithPending(remoteOrders, pending) {
+        const merged = {...remoteOrders};
+        Object.entries(pending).forEach(([id, operation]) => {
+          if (operation.deleted === true) delete merged[id];
+          else merged[id] = operation;
+        });
+        return Object.values(merged);
+      }
       function applyRemoteOrders(remoteOrders) {
         firebaseOrders = remoteOrders;
         const pending = readPendingOrders();
         if (!pending) return;
-        ordersState = Object.values({...firebaseOrders, ...pending});
+        ordersState = mergeOrdersWithPending(firebaseOrders, pending);
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(ordersState)); storageWriteError = false; storageReadError = false; }
         catch (error) { storageWriteError = true; setStorageError('Le cache local est indisponible ; vérifiez que les commandes sont synchronisées avant de fermer cette page.', error); }
         render();
@@ -171,7 +179,7 @@
           if (pending[order.id] || JSON.stringify(firebaseOrders[order.id]) !== JSON.stringify(order)) pending[order.id] = order;
         }
         if (!writePendingOrders(pending)) { showToast('La commande n’a pas pu être mise en attente localement.'); return false; }
-        ordersState = orders.map(order => ({...order, items:[...order.items]}));
+        ordersState = mergeOrdersWithPending(firebaseOrders, pending);
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(ordersState)); }
         catch (error) { setStorageError('Le cache local est indisponible ; gardez cette page ouverte jusqu’à la confirmation Firebase.', error); }
         updateSyncNotice();
@@ -194,14 +202,19 @@
         try {
           let pending = readPendingOrders();
           if (!pending) return;
-          for (const [id, order] of Object.entries(pending)) {
-            await set(ref(firebaseDatabase, `orders/${id}`), order);
-            firebaseOrders[id] = order;
+          for (const [id, operation] of Object.entries(pending)) {
+            if (operation.deleted === true) {
+              await removeDatabaseValue(ref(firebaseDatabase, `orders/${id}`));
+              delete firebaseOrders[id];
+            } else {
+              await set(ref(firebaseDatabase, `orders/${id}`), operation);
+              firebaseOrders[id] = operation;
+            }
             firebaseSyncError = '';
             pending = readPendingOrders();
             if (!pending) return;
-            if (JSON.stringify(pending[id]) === JSON.stringify(order)) { delete pending[id]; if (!writePendingOrders(pending)) return; }
-            ordersState = Object.values({...firebaseOrders, ...pending});
+            if (JSON.stringify(pending[id]) === JSON.stringify(operation)) { delete pending[id]; if (!writePendingOrders(pending)) return; }
+            ordersState = mergeOrdersWithPending(firebaseOrders, pending);
             try { localStorage.setItem(STORAGE_KEY, JSON.stringify(ordersState)); }
             catch (error) { setStorageError('Firebase a reçu la commande, mais le cache local n’a pas pu être actualisé.', error); }
           }
@@ -288,7 +301,10 @@
         const items = order.items.map(item => `<li>${escapeHtml(item)}</li>`).join('');
         const tags = [order.allergies ? `ALLERGIE : ${escapeHtml(order.allergies)}` : '', order.preference ? escapeHtml(order.preference) : ''].filter(Boolean).map(tag => `<span class="tag">${tag}</span>`).join('');
         const notes = [order.notes ? `<strong>Note :</strong> ${escapeHtml(order.notes)}` : '', order.server ? `<span class="muted">Serveur : ${escapeHtml(order.server)}</span>` : ''].filter(Boolean).join('<br>');
-        return `<article class="order-card"><div class="order-top"><div><div class="order-id">${escapeHtml(order.id)}</div><div class="order-table">Table ${escapeHtml(order.table)}</div></div><div class="order-time">${formatTime(order.createdAt)}</div></div><ul class="order-items">${items}</ul>${tags ? `<div class="order-tags">${tags}</div>` : ''}${notes ? `<div class="order-notes">${notes}</div>` : ''}<div class="order-bottom"><span class="status ${statusClass}">${STATUS_LABELS[order.status]}</span><div class="status-controls"><select data-order-id="${escapeHtml(order.id)}" aria-label="Changer le statut de la commande ${escapeHtml(order.id)}">${statusOptions(order.status)}</select>${kitchen ? '' : `<button class="icon-btn cancel-order" data-order-id="${escapeHtml(order.id)}" type="button" title="Annuler cette commande" aria-label="Annuler cette commande">✕</button>`}</div></div></article>`;
+        const completed = ['served','cancelled'].includes(order.status);
+        const deleteButton = completed ? `<button class="secondary-btn delete-order" data-order-id="${escapeHtml(order.id)}" type="button">Supprimer</button>` : '';
+        const cancelButton = !kitchen && !completed ? `<button class="icon-btn cancel-order" data-order-id="${escapeHtml(order.id)}" type="button" title="Annuler cette commande" aria-label="Annuler cette commande">✕</button>` : '';
+        return `<article class="order-card"><div class="order-top"><div><div class="order-id">${escapeHtml(order.id)}</div><div class="order-table">Table ${escapeHtml(order.table)}</div></div><div class="order-time">${formatTime(order.createdAt)}</div></div><ul class="order-items">${items}</ul>${tags ? `<div class="order-tags">${tags}</div>` : ''}${notes ? `<div class="order-notes">${notes}</div>` : ''}<div class="order-bottom"><span class="status ${statusClass}">${STATUS_LABELS[order.status]}</span><div class="status-controls"><select data-order-id="${escapeHtml(order.id)}" aria-label="Changer le statut de la commande ${escapeHtml(order.id)}">${statusOptions(order.status)}</select>${cancelButton}${deleteButton}</div></div></article>`;
       }
       function filteredOrders(filter, orders) {
         if (filter === 'active') return orders.filter(order => !['served','cancelled'].includes(order.status));
@@ -411,6 +427,26 @@
         render(); showToast(`Statut enregistré : ${STATUS_LABELS[select.value]} · synchronisation en cours.`);
       });
       document.body.addEventListener('click', event => {
+        const deleteButton = event.target.closest('.delete-order');
+        if (deleteButton) {
+          const order = ordersState.find(item => item.id === deleteButton.dataset.orderId);
+          if (!order || !['served','cancelled'].includes(order.status)) { showToast('Seules les commandes terminées peuvent être supprimées.'); return; }
+          if (!window.confirm(`Supprimer définitivement la commande de la table ${order.table} ? Cette action sera appliquée sur tous les appareils.`)) return;
+          if (!pendingReadError && firebaseAuth.currentUser) {
+            const pending = readPendingOrders();
+            if (!pending) return;
+            pending[order.id] = {id:order.id, deleted:true};
+            if (!writePendingOrders(pending)) { showToast('La suppression n’a pas pu être mise en attente.'); return; }
+            ordersState = mergeOrdersWithPending(firebaseOrders, pending);
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(ordersState)); }
+            catch (error) { setStorageError('Suppression mise en attente Firebase, mais le cache local n’a pas pu être actualisé.', error); }
+            render(); updateSyncNotice(); void flushPendingWrites();
+            showToast('Suppression enregistrée ; synchronisation Firebase en cours.');
+            return;
+          }
+          showToast('Connectez-vous à Firebase pour supprimer une commande partagée.');
+          return;
+        }
         const button = event.target.closest('.cancel-order');
         if (!button || !window.confirm('Annuler cette commande ?')) return;
         const orders = loadOrders(); const order = orders.find(item => item.id === button.dataset.orderId);
