@@ -3,9 +3,9 @@
     ".read": false,
     ".write": false,
     "orders": {
-      ".read": "auth != null && auth.uid === 'REPLACE_WITH_SHARED_ACCOUNT_UID'",
+      ".read": "auth != null && (auth.uid === 'c2xiR90YW2hzv60TapoCxDWpTrH2' || auth.uid === '6nkP2W9BkCRMMVQ2D5hEQ3NQuz53')",
       "$orderId": {
-        ".write": "auth != null && auth.uid === 'REPLACE_WITH_SHARED_ACCOUNT_UID'",
+        ".write": "auth != null && (auth.uid === 'c2xiR90YW2hzv60TapoCxDWpTrH2' || auth.uid === '6nkP2W9BkCRMMVQ2D5hEQ3NQuz53')",
         ".validate": "newData.hasChildren(['id', 'table', 'items', 'status', 'createdAt']) && newData.child('id').val() === $orderId && newData.child('table').isString() && newData.child('items').hasChildren() && newData.child('createdAt').isString() && (newData.child('status').val() === 'new' || newData.child('status').val() === 'preparing' || newData.child('status').val() === 'ready' || newData.child('status').val() === 'sending' || newData.child('status').val() === 'served' || newData.child('status').val() === 'cancelled')"
       }
     }
