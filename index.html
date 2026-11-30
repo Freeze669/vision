@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <link rel="icon" type="image/svg+xml" href="new-vision-logo.svg">
+  <title>New Vision — Gestion du restaurant</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101510;--panel:#191f19;--panel-2:#202820;--line:#303a30;--text:#f4f4ed;--muted:#a3afa0;--accent:#d2f36b;--accent-dark:#a8cd42;--red:#ff877c;--orange:#ffc477;--blue:#8dc9ff;--green:#a4e7a0;--radius:18px;--shadow:0 24px 80px #0006}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -15%,#33432b 0,transparent 36%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.hidden{display:none!important}.muted{color:var(--muted)}
+    .login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px}.login-card{width:min(100%,480px);padding:38px;border:1px solid var(--line);border-radius:26px;background:#171d17ed;box-shadow:var(--shadow)}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:42px;height:42px;border-radius:14px;background:var(--accent);color:#15200b;display:grid;place-items:center;font-size:23px;font-weight:900}.brand-name{font-weight:850;font-size:20px;letter-spacing:-.7px}.brand-sub{font-size:12px;color:var(--muted);margin-top:2px}.login-card h1{font-size:32px;letter-spacing:-1.3px;margin:34px 0 8px}.login-card>p{margin:0;color:var(--muted);line-height:1.55}.field{display:grid;gap:8px;margin-top:20px}.field label{font-size:13px;font-weight:650;color:#dce4d8}.field input,.field select,.field textarea,.search-input{width:100%;border:1px solid var(--line);border-radius:12px;background:#101510;color:var(--text);padding:12px 14px}.field textarea{resize:vertical;min-height:82px}.role-select{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.role-option{border:1px solid var(--line);border-radius:12px;background:#111711;color:var(--muted);padding:13px 10px;text-align:center}.role-option.selected{border-color:var(--accent);color:var(--accent);background:#d2f36b12}.primary-btn,.secondary-btn,.icon-btn{border:0;border-radius:11px;padding:12px 16px;font-weight:750}.primary-btn{background:var(--accent);color:#14200a}.primary-btn:hover{background:#e2ff91}.login-submit{width:100%;margin-top:20px}.secondary-btn{background:#293329;border:1px solid var(--line);color:var(--text)}.secondary-btn:hover{background:#344034}.login-hint{margin-top:16px!important;text-align:center;font-size:12px}.login-error{color:var(--red);font-size:13px;margin-top:12px;min-height:18px}
+    .app{min-height:100vh}.topbar{height:74px;padding:0 34px;border-bottom:1px solid #ffffff12;background:#121812df;backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}.topbar .brand-mark{width:36px;height:36px;border-radius:11px;font-size:19px}.top-right{display:flex;align-items:center;gap:12px}.role-pill{font-size:12px;color:var(--accent);background:#d2f36b14;border:1px solid #d2f36b35;padding:7px 10px;border-radius:99px}.icon-btn{color:var(--muted);background:transparent;padding:9px 12px}.icon-btn:hover{background:var(--panel-2);color:var(--text)}.main{max-width:1450px;margin:0 auto;padding:34px}.page-heading{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;margin-bottom:25px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.6px;color:var(--accent);font-weight:800}.page-heading h1{font-size:32px;letter-spacing:-1.2px;margin:7px 0 5px}.page-heading p{color:var(--muted);margin:0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px 19px}.stat-label{font-size:12px;color:var(--muted)}.stat-value{font-size:25px;font-weight:800;margin-top:8px;letter-spacing:-.7px}.stat-value small{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:0}.layout{display:grid;grid-template-columns:minmax(320px, .82fr) minmax(0,1.5fr);align-items:start;gap:18px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}.panel-heading{padding:19px 21px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.panel-heading h2{font-size:16px;margin:0}.panel-heading p{font-size:12px;color:var(--muted);margin:5px 0 0}.form-body{padding:5px 21px 21px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 13px}.form-grid .wide{grid-column:1/-1}.form-body .field{margin-top:15px}.form-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px}.form-actions .primary-btn{flex:1}.helper{font-size:11px;color:var(--muted)}.toolbar{display:flex;align-items:center;gap:9px}.filter-select{border:1px solid var(--line);background:#131913;color:var(--text);border-radius:10px;padding:9px 11px;font-size:12px}.order-list{padding:14px;display:grid;gap:11px;max-height:calc(100vh - 295px);min-height:250px;overflow:auto}.order-card{border:1px solid var(--line);background:#151b15;border-radius:14px;padding:15px}.order-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.order-id{font-size:11px;color:var(--muted)}.order-table{font-size:17px;font-weight:800;margin-top:2px}.order-time{font-size:11px;color:var(--muted);text-align:right}.order-items{margin:13px 0 0;padding:0;list-style:none;display:grid;gap:7px}.order-items li{font-size:13px;color:#e3e8df}.order-items strong{color:var(--accent)}.order-notes{margin-top:11px;padding:9px 10px;border-radius:9px;background:#22291f;font-size:12px;line-height:1.5;color:#d4dacd}.order-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.tag{border:1px solid #e6a3a344;border-radius:99px;padding:4px 8px;color:#ffb6a9;font-size:10px}.order-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid #ffffff0d;padding-top:12px;margin-top:13px}.status{border-radius:99px;font-size:10px;font-weight:800;padding:6px 9px;white-space:nowrap}.status-new{color:var(--blue);background:#8dc9ff18}.status-preparing{color:var(--orange);background:#ffc47718}.status-ready{color:var(--green);background:#a4e7a018}.status-sending{color:#d7b3ff;background:#d7b3ff18}.status-served{color:var(--muted);background:#a3afa018}.status-cancelled{color:var(--red);background:#ff877c18}.status-controls{display:flex;gap:7px;align-items:center}.status-controls select{max-width:170px;border:1px solid var(--line);background:#101510;color:var(--text);border-radius:9px;padding:8px;font-size:11px}.empty-state{text-align:center;padding:45px 20px;color:var(--muted);font-size:13px}.empty-icon{font-size:28px;margin-bottom:9px}.kitchen-list{grid-template-columns:repeat(2,minmax(0,1fr));max-height:none;min-height:250px}.kitchen-list .order-card{padding:18px}.kitchen-list .order-table{font-size:20px}.kitchen-list .order-items li{font-size:14px}.kitchen-list .order-bottom{align-items:flex-start;flex-direction:column}.kitchen-list .status-controls{width:100%}.kitchen-list .status-controls select{max-width:none;flex:1}.toast{position:fixed;right:22px;bottom:22px;background:#e1f6b2;color:#18220f;padding:12px 16px;border-radius:11px;font-size:13px;font-weight:750;box-shadow:var(--shadow);z-index:10;animation:pop .2s ease-out}@keyframes pop{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}.notice{margin:0 0 18px;padding:10px 13px;background:#d2f36b0d;border:1px solid #d2f36b25;border-radius:11px;color:#d4e4b7;font-size:12px;line-height:1.5}.footer-note{text-align:center;color:#71806e;font-size:11px;margin:19px 0 4px}
+    @media(max-width:980px){.main{padding:25px 20px}.layout{grid-template-columns:1fr}.order-list{max-height:580px}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:640px){.topbar{height:65px;padding:0 15px}.topbar .brand-name{font-size:17px}.role-pill{display:none}.main{padding:22px 14px}.page-heading{align-items:flex-start;flex-direction:column}.page-heading h1{font-size:27px}.stats{gap:9px}.stat{padding:13px}.stat-value{font-size:22px}.panel-heading{padding:16px}.form-body{padding:5px 15px 16px}.form-grid{grid-template-columns:1fr;gap:0}.form-grid .wide{grid-column:auto}.kitchen-list{grid-template-columns:1fr}.toolbar{width:100%}.panel-heading:has(.toolbar){align-items:flex-start;flex-direction:column}.toolbar select{flex:1}.login-card{padding:26px 21px}.login-card h1{font-size:28px}.status-controls select{max-width:140px}}
+  </style>
+  <style>
+    :root{color-scheme:dark;--bg:#090909;--panel:#141414;--panel-2:#202020;--line:#303030;--text:#f5f5f5;--muted:#a1a1a1;--accent:#f4f4f4;--accent-dark:#d5d5d5;--red:#e5e5e5;--orange:#d0d0d0;--blue:#ededed;--green:#f4f4f4;--radius:14px;--shadow:0 24px 80px #0008}
+    body{background:var(--bg)}.login-card{background:#121212;border-radius:18px}.brand-logo{width:48px;height:42px;object-fit:contain;display:block;flex:0 0 auto}.topbar .brand-logo{width:40px;height:34px}.brand-mark{background:#f2f2f2;color:#111;border-radius:10px}.field label{color:#dedede}.field input,.field select,.field textarea,.search-input{background:#0d0d0d;border-radius:8px}.role-option{background:#0e0e0e;border-radius:8px}.role-option.selected{border-color:#e5e5e5;color:#fff;background:#ffffff0b}.primary-btn{background:#f2f2f2;color:#111;border-radius:8px}.primary-btn:hover{background:#d7d7d7}.secondary-btn{background:#222;border-radius:8px}.topbar{background:#101010ed}.role-pill{color:#f2f2f2;background:#ffffff0a;border-color:#ffffff30}.stat,.panel{background:#141414}.stat,.panel,.order-card{border-color:#303030}.order-card{background:#101010;border-radius:10px}.eyebrow{color:#d8d8d8}.order-items li{color:#e2e2e2}.order-items strong{color:#fff}.order-notes{background:#1d1d1d;color:#dedede}.tag{border-color:#626262;color:#eee}.status-new,.status-preparing,.status-ready,.status-sending,.status-served,.status-cancelled{color:#eee;background:#ffffff0b;border:1px solid #ffffff25}.status-preparing{border-style:dashed}.status-ready{background:#ffffff19}.status-cancelled{color:#aaa;text-decoration:line-through}.filter-select,.status-controls select{background:#101010;border-color:#383838}.toast{background:#f2f2f2;color:#111}.notice{background:#181818;border-color:#414141;color:#ededed}.footer-note{color:#929292}.login-error{color:#eee}.primary-btn:focus-visible,.role-option:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline-color:#fff}.storage-notice{margin:0 0 18px;padding:12px 15px;border:1px solid #555;border-radius:10px;background:#171717;color:#eee;font-size:13px;line-height:1.55}.storage-notice.error{border-color:#888;background:#202020}.public-demo,.public-demo-banner{border:1px solid #555;border-radius:10px;background:#1a1a1a;color:#eee;font-size:13px;line-height:1.55}.public-demo{margin-top:20px;padding:12px 14px}.public-demo-banner{margin:0 0 18px;padding:12px 15px}.draft-state{font-size:11px;color:#aaa;min-height:16px;margin-top:8px}.top-right .secondary-btn{font-size:12px;padding:9px 11px}.backup-input{display:none}.empty-icon{filter:grayscale(1)}@media(max-width:640px){.topbar{height:auto;min-height:65px;flex-wrap:wrap;gap:8px;padding:10px 14px}.top-right{gap:6px;flex-wrap:wrap;justify-content:flex-end}.top-right .secondary-btn,.top-right .icon-btn{font-size:11px;padding:8px}.main{padding-top:22px}.topbar>.brand{flex:1 1 100%}.top-right{width:100%;justify-content:space-between}.top-right .secondary-btn,.top-right .icon-btn{min-height:42px}.layout{min-width:0}.layout>.panel{min-width:0}.panel-heading{min-width:0;flex-wrap:wrap}.panel-heading>div:first-child{min-width:0}.panel-heading h2{line-height:1.35}.panel-heading p{line-height:1.45}.toolbar{max-width:100%}.filter-select{min-height:42px}.form-body{padding:4px 14px 16px}.form-grid{grid-template-columns:minmax(0,1fr);gap:0}.form-grid .wide{grid-column:auto}.form-grid .field{min-width:0}.field input,.field select,.field textarea{min-height:46px;font-size:16px}.field textarea{min-height:94px}.form-actions{align-items:stretch;flex-direction:column}.form-actions .helper{order:2}.form-actions .primary-btn{min-height:48px;width:100%;order:1}.server-orders{max-height:48vh;overscroll-behavior:contain}.order-list{max-height:48vh;padding:10px}.order-card{min-width:0}.order-bottom{align-items:flex-start;flex-wrap:wrap}.status-controls{width:100%;min-height:42px}.status-controls select{max-width:none;flex:1;min-height:42px;font-size:14px}.status-controls .icon-btn{min-width:42px;min-height:42px}.page-heading h1{line-height:1.2}.stats .stat{min-width:0}.stat-label{line-height:1.4}.storage-notice{overflow-wrap:anywhere}}
+  </style>
+</head>
+<body>
+  <section id="loginScreen" class="login-wrap">
+    <div class="login-card">
+      <div class="brand"><img class="brand-logo" src="new-vision-logo.svg" alt="Logo New Vision"><div><div class="brand-name">NEW VISION</div><div class="brand-sub">La salle et la cuisine, en harmonie.</div></div></div>
+      <h1>Bienvenue chez New Vision.</h1>
+      <p>Choisissez votre espace pour ouvrir la démonstration.</p>
+      <div class="public-demo" role="note">Démonstration publique : aucun compte ni mot de passe. Les commandes restent dans le navigateur utilisé et ne sont pas partagées.</div>
+      <div class="field"><label>Votre espace</label><div class="role-select"><button class="role-option selected" data-role="server" type="button">ESPACE SERVEUR</button><button class="role-option" data-role="kitchen" type="button">ESPACE CUISINE</button></div></div>
+      <button id="loginButton" class="primary-btn login-submit" type="button">Ouvrir mon espace <span aria-hidden="true">→</span></button>
+    </div>
+  </section>
+  <section id="appScreen" class="app hidden">
+    <header class="topbar"><div class="brand"><img class="brand-logo" src="new-vision-logo.svg" alt="Logo New Vision"><div><div class="brand-name">NEW VISION</div><div class="brand-sub">Gestion du service</div></div></div><div class="top-right"><span id="rolePill" class="role-pill"></span><button id="exportButton" class="secondary-btn" type="button">Exporter</button><button id="importButton" class="secondary-btn" type="button">Restaurer</button><input id="backupInput" class="backup-input" type="file" accept="application/json,.json"><button id="logoutButton" class="icon-btn" type="button">Déconnexion</button></div></header>
+    <main class="main">
+      <div class="page-heading"><div><div class="eyebrow" id="pageEyebrow">ESPACE SERVEUR</div><h1 id="pageTitle">Bonjour, le service est ouvert.</h1><p id="pageDescription">Notez une commande, on s'occupe du reste.</p></div><div class="muted" id="todayDate"></div></div>
+      <div class="public-demo-banner" role="note">Mode démonstration publique : n’inscrivez pas de données réelles ou confidentielles. Les commandes sont locales à cet appareil, sans compte ni synchronisation.</div>
+      <div id="storageNotice" class="storage-notice hidden" role="status"></div>
+      <div class="stats">
+        <div class="stat"><div class="stat-label">Commandes du service</div><div class="stat-value" id="statTotal">0</div></div>
+        <div class="stat"><div class="stat-label">À préparer</div><div class="stat-value" id="statNew">0</div></div>
+        <div class="stat"><div class="stat-label">En préparation</div><div class="stat-value" id="statPreparing">0</div></div>
+        <div class="stat"><div class="stat-label">Prêtes à envoyer</div><div class="stat-value" id="statReady">0</div></div>
+      </div>
+      <div id="serverLayout" class="layout">
+        <section class="panel"><div class="panel-heading"><div><h2>Nouvelle commande</h2><p>Les détails sont transmis directement en cuisine.</p></div><span aria-hidden="true">✳</span></div>
+          <form id="orderForm" class="form-body">
+            <div class="form-grid">
+              <div class="field"><label for="tableInput">Table *</label><input id="tableInput" type="text" placeholder="Ex. 12" required maxlength="12"></div>
+              <div class="field"><label for="serverInput">Serveur / serveuse</label><input id="serverInput" type="text" placeholder="Votre prénom" maxlength="40"></div>
+              <div class="field wide"><label for="dishInput">Plats et quantités *</label><textarea id="dishInput" placeholder="Ex. 2 × Risotto aux champignons&#10;1 × Tarte du jour" required maxlength="500"></textarea></div>
+              <div class="field"><label for="allergyInput">Allergies / intolérances</label><input id="allergyInput" type="text" placeholder="Ex. arachides, lactose" maxlength="150"></div>
+              <div class="field"><label for="specialInput">Régime / préférence</label><select id="specialInput"><option value="">Aucun</option><option>Végétarien</option><option>Végétalien</option><option>Sans gluten</option><option>Sans lactose</option><option>Halal</option><option>Autre — préciser dans les notes</option></select></div>
+              <div class="field wide"><label for="notesInput">Demandes spéciales</label><textarea id="notesInput" placeholder="Cuisson, sauce à part, anniversaire…" maxlength="500"></textarea></div>
+            </div>
+            <div class="form-actions"><span class="helper">* Champs obligatoires</span><button class="primary-btn" type="submit">Envoyer en cuisine</button></div>
+            <div id="draftState" class="draft-state" aria-live="polite"></div>
+          </form>
+        </section>
+        <section class="panel"><div class="panel-heading"><div><h2>Commandes récentes</h2><p>Le suivi du service en un coup d'œil.</p></div><div class="toolbar"><select class="filter-select" id="serverFilter" aria-label="Filtrer les commandes"><option value="all">Toutes</option><option value="active">En cours</option><option value="ready">Prêtes</option><option value="finished">Terminées</option></select></div></div><div id="serverOrders" class="order-list server-orders"></div></section>
+      </div>
+      <section id="kitchenLayout" class="panel hidden"><div class="panel-heading"><div><h2>File des commandes</h2><p>Faites avancer les commandes au fil du service.</p></div><div class="toolbar"><select class="filter-select" id="kitchenFilter" aria-label="Filtrer les commandes"><option value="active">À traiter</option><option value="all">Toutes</option><option value="new">À préparer</option><option value="preparing">En préparation</option><option value="ready">Prêtes</option><option value="sending">En cours d'envoi</option><option value="finished">Terminées</option></select></div></div><div id="kitchenOrders" class="order-list kitchen-list"></div></section>
+      <p class="footer-note">New Vision · Démonstration publique, sans authentification. Pour un vrai service, ajoutez un serveur sécurisé et une base de données.</p>
+    </main>
+  </section>
+  <script>
+    (() => {
+      const STORAGE_KEY = 'new-vision-orders-v1';
+      const DRAFT_KEY = 'new-vision-order-draft-v1';
+      let storageError = '';
+      let storageReadError = false;
+      let storageWriteError = false;
+      const VALID_STATUSES = ['new', 'preparing', 'ready', 'sending', 'served', 'cancelled'];
+      const STATUS_LABELS = {new:'À préparer', preparing:'En préparation', ready:'Prête', sending:"En cours d'envoi", served:'Servie', cancelled:'Annulée'};
+      let selectedRole = 'server';
+      let currentRole = '';
+      let toastTimer;
+      const byId = id => document.getElementById(id);
+      function setStorageError(message, error) {
+        storageError = message;
+        if (error) console.error(message, error);
+        const notice = byId('storageNotice');
+        if (notice) { notice.textContent = message; notice.classList.toggle('error', Boolean(message)); notice.classList.toggle('hidden', !message); }
+      }
+      function isValidOrder(order) {
+        return Boolean(order && typeof order.id === 'string' && typeof order.table === 'string' && VALID_STATUSES.includes(order.status) && Array.isArray(order.items) && order.items.every(item => typeof item === 'string'));
+      }
+      function loadOrders() {
+        try {
+          const stored = localStorage.getItem(STORAGE_KEY);
+          const parsed = stored ? JSON.parse(stored) : [];
+          if (!Array.isArray(parsed) || parsed.some(order => !isValidOrder(order))) throw new Error('Les données enregistrées sont incomplètes ou invalides.');
+          storageReadError = false;
+          if (!storageWriteError) setStorageError('');
+          return parsed;
+        } catch (error) {
+          storageReadError = true;
+          setStorageError('Lecture des commandes impossible. Ne videz pas les données du navigateur ; récupérez les données avant toute nouvelle saisie.', error);
+          return [];
+        }
+      }
+      function saveOrders(orders) {
+        if (storageReadError) { showToast('Sauvegarde bloquée : les commandes enregistrées sont illisibles.'); return false; }
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+          storageWriteError = false; setStorageError(''); return true;
+        } catch (error) {
+          storageWriteError = true;
+          setStorageError('Enregistrement impossible. Vérifiez l’espace disponible et exportez vos commandes dès que le stockage redevient disponible.', error);
+          showToast('La commande n’a pas été enregistrée.'); return false;
+        }
+      }
+      function saveDraft() {
+        const draft = Object.fromEntries(['tableInput','serverInput','dishInput','allergyInput','specialInput','notesInput'].map(id => [id, byId(id).value]));
+        try { localStorage.setItem(DRAFT_KEY, JSON.stringify(draft)); byId('draftState').textContent = 'Brouillon enregistré automatiquement sur cet appareil.'; }
+        catch (error) { byId('draftState').textContent = 'Brouillon non sauvegardé : vérifiez le stockage du navigateur.'; console.error('Impossible d’enregistrer le brouillon.', error); }
+      }
+      function restoreDraft() {
+        try {
+          const draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+          if (!draft || typeof draft !== 'object') return;
+          ['tableInput','serverInput','dishInput','allergyInput','specialInput','notesInput'].forEach(id => { if (typeof draft[id] === 'string') byId(id).value = draft[id]; });
+          if (Object.values(draft).some(value => typeof value === 'string' && value.length)) byId('draftState').textContent = 'Brouillon récupéré automatiquement.';
+        } catch (error) { byId('draftState').textContent = 'Impossible de récupérer le brouillon enregistré.'; console.error('Impossible de lire le brouillon.', error); }
+      }
+      function escapeHtml(value) {
+        return String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+      }
+      function showToast(message) {
+        document.querySelector('.toast')?.remove();
+        const toast = document.createElement('div'); toast.className = 'toast'; toast.textContent = message; document.body.appendChild(toast);
+        clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.remove(), 2800);
+      }
+      function formatTime(value) {
+        const date = new Date(value);
+        return Number.isNaN(date.getTime()) ? '' : date.toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'});
+      }
+      function statusOptions(current) {
+        return VALID_STATUSES.map(status => `<option value="${status}" ${status === current ? 'selected' : ''}>${STATUS_LABELS[status]}</option>`).join('');
+      }
+      function orderMarkup(order, kitchen) {
+        const statusClass = `status-${order.status}`;
+        const items = order.items.map(item => `<li>${escapeHtml(item)}</li>`).join('');
+        const tags = [order.allergies ? `ALLERGIE : ${escapeHtml(order.allergies)}` : '', order.preference ? escapeHtml(order.preference) : ''].filter(Boolean).map(tag => `<span class="tag">${tag}</span>`).join('');
+        const notes = [order.notes ? `<strong>Note :</strong> ${escapeHtml(order.notes)}` : '', order.server ? `<span class="muted">Serveur : ${escapeHtml(order.server)}</span>` : ''].filter(Boolean).join('<br>');
+        return `<article class="order-card"><div class="order-top"><div><div class="order-id">${escapeHtml(order.id)}</div><div class="order-table">Table ${escapeHtml(order.table)}</div></div><div class="order-time">${formatTime(order.createdAt)}</div></div><ul class="order-items">${items}</ul>${tags ? `<div class="order-tags">${tags}</div>` : ''}${notes ? `<div class="order-notes">${notes}</div>` : ''}<div class="order-bottom"><span class="status ${statusClass}">${STATUS_LABELS[order.status]}</span><div class="status-controls"><select data-order-id="${escapeHtml(order.id)}" aria-label="Changer le statut de la commande ${escapeHtml(order.id)}">${statusOptions(order.status)}</select>${kitchen ? '' : `<button class="icon-btn cancel-order" data-order-id="${escapeHtml(order.id)}" type="button" title="Annuler cette commande" aria-label="Annuler cette commande">✕</button>`}</div></div></article>`;
+      }
+      function filteredOrders(filter, orders) {
+        if (filter === 'active') return orders.filter(order => !['served','cancelled'].includes(order.status));
+        if (filter === 'finished') return orders.filter(order => ['served','cancelled'].includes(order.status));
+        if (filter === 'ready') return orders.filter(order => order.status === 'ready');
+        if (filter === 'all') return orders;
+        return orders.filter(order => order.status === filter);
+      }
+      function render() {
+        const orders = loadOrders().sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
+        byId('statTotal').textContent = orders.filter(order => order.status !== 'cancelled').length;
+        byId('statNew').textContent = orders.filter(order => order.status === 'new').length;
+        byId('statPreparing').textContent = orders.filter(order => order.status === 'preparing').length;
+        byId('statReady').textContent = orders.filter(order => order.status === 'ready').length;
+        if (currentRole === 'server') {
+          const list = filteredOrders(byId('serverFilter').value, orders);
+          byId('serverOrders').innerHTML = list.length ? list.map(order => orderMarkup(order, false)).join('') : '<div class="empty-state"><div class="empty-icon">—</div>Aucune commande pour ce filtre.<br>Les nouvelles commandes apparaîtront ici.</div>';
+        } else {
+          const list = filteredOrders(byId('kitchenFilter').value, orders);
+          byId('kitchenOrders').innerHTML = list.length ? list.map(order => orderMarkup(order, true)).join('') : '<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">—</div>La file est vide.<br>En attente des prochaines commandes.</div>';
+        }
+      }
+      function showApp(role) {
+        currentRole = role;
+        byId('loginScreen').classList.add('hidden'); byId('appScreen').classList.remove('hidden');
+        byId('serverLayout').classList.toggle('hidden', role !== 'server'); byId('kitchenLayout').classList.toggle('hidden', role !== 'kitchen');
+        byId('rolePill').textContent = role === 'server' ? 'Espace serveur' : 'Espace cuisine';
+        byId('pageEyebrow').textContent = role === 'server' ? 'ESPACE SERVEUR' : 'ESPACE CUISINE';
+        byId('pageTitle').textContent = role === 'server' ? 'Bonjour, le service est ouvert.' : 'La cuisine est en action.';
+        byId('pageDescription').textContent = role === 'server' ? 'Notez une commande, on s’occupe du reste.' : 'Retrouvez les commandes et tenez la salle informée.';
+        byId('todayDate').textContent = new Date().toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long'});
+        render();
+      }
+      document.querySelectorAll('.role-option').forEach(button => button.addEventListener('click', () => {
+        selectedRole = button.dataset.role;
+        document.querySelectorAll('.role-option').forEach(option => option.classList.toggle('selected', option === button));
+      }));
+      function openSelectedSpace() {
+        showApp(selectedRole);
+      }
+      byId('loginButton').addEventListener('click', openSelectedSpace);
+      restoreDraft();
+      byId('orderForm').addEventListener('input', saveDraft);
+      byId('orderForm').addEventListener('change', saveDraft);
+      byId('exportButton').addEventListener('click', () => {
+        const orders = loadOrders();
+        if (storageReadError) { showToast('Export impossible : le stockage ne peut pas être lu.'); return; }
+        try {
+          const blob = new Blob([JSON.stringify({application:'New Vision', exportedAt:new Date().toISOString(), orders}, null, 2)], {type:'application/json'});
+          const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = `new-vision-commandes-${new Date().toISOString().slice(0,10)}.json`; link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 1000); showToast('Sauvegarde des commandes téléchargée.');
+        } catch (error) { console.error('Impossible d’exporter les commandes.', error); showToast('Échec de l’exportation.');        }
+      });
+      byId('importButton').addEventListener('click', () => byId('backupInput').click());
+      byId('backupInput').addEventListener('change', async event => {
+        const file = event.target.files[0];
+        if (!file) return;
+        try {
+          const backup = JSON.parse(await file.text());
+          if (!backup || backup.application !== 'New Vision' || !Array.isArray(backup.orders) || backup.orders.some(order => !isValidOrder(order))) throw new Error('Format de sauvegarde New Vision invalide.');
+          let existingOrders = loadOrders();
+          if (storageReadError) {
+            if (!window.confirm('Les commandes actuelles sont illisibles. Restaurer cette sauvegarde à leur place ?')) return;
+            storageReadError = false; storageWriteError = false; setStorageError(''); existingOrders = [];
+          }
+          const knownIds = new Set(existingOrders.map(order => order.id));
+          const restored = backup.orders.filter(order => !knownIds.has(order.id));
+          if (!saveOrders([...existingOrders, ...restored])) return;
+          render(); showToast(`${restored.length} commande(s) restaurée(s).`);
+        } catch (error) { console.error('Impossible de restaurer la sauvegarde.', error); showToast(`Restauration impossible : ${error.message}`); }
+        finally { event.target.value = ''; }
+      });
+      byId('logoutButton').addEventListener('click', () => { currentRole = ''; byId('appScreen').classList.add('hidden'); byId('loginScreen').classList.remove('hidden'); });
+      byId('orderForm').addEventListener('submit', event => {
+        event.preventDefault();
+        const items = byId('dishInput').value.split(/\n|,/).map(line => line.trim()).filter(Boolean);
+        if (!byId('tableInput').value.trim() || !items.length) return;
+        const order = {id:`NV-${Date.now()}-${Math.random().toString(36).slice(2,6)}`, table:byId('tableInput').value.trim(), server:byId('serverInput').value.trim(), items, allergies:byId('allergyInput').value.trim(), preference:byId('specialInput').value, notes:byId('notesInput').value.trim(), status:'new', createdAt:new Date().toISOString()};
+        const orders = loadOrders(); orders.push(order);
+        if (!saveOrders(orders)) return;
+        event.currentTarget.reset();
+        try { localStorage.removeItem(DRAFT_KEY); byId('draftState').textContent = ''; }
+        catch (error) { console.error('Impossible d’effacer le brouillon après envoi.', error); }
+        render(); showToast('Commande enregistrée et envoyée en cuisine.');
+      });
+      document.body.addEventListener('change', event => {
+        const select = event.target.closest('select[data-order-id]');
+        if (!select || !VALID_STATUSES.includes(select.value)) return;
+        const orders = loadOrders(); const order = orders.find(item => item.id === select.dataset.orderId);
+        if (!order) { showToast('Commande introuvable. Actualisez la page.'); return; }
+        order.status = select.value;
+        if (!saveOrders(orders)) { render(); return; }
+        render(); showToast(`Statut mis à jour : ${STATUS_LABELS[select.value]}.`);
+      });
+      document.body.addEventListener('click', event => {
+        const button = event.target.closest('.cancel-order');
+        if (!button || !window.confirm('Annuler cette commande ?')) return;
+        const orders = loadOrders(); const order = orders.find(item => item.id === button.dataset.orderId);
+        if (!order) return;
+        order.status = 'cancelled';
+        if (!saveOrders(orders)) { render(); return; }
+        render(); showToast('Commande annulée.');
+      });
+      byId('serverFilter').addEventListener('change', render);
+      byId('kitchenFilter').addEventListener('change', render);
+      window.addEventListener('storage', event => { if (event.key === STORAGE_KEY && currentRole) render(); });
+    })();
+  </script>
+</body>
+</html>
